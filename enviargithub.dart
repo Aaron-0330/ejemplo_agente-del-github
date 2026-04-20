@@ -63,17 +63,23 @@ void main() async {
 
     // Subir al repositorio
     print('📤 Subiendo archivos a GitHub...');
-    await execute('git', ['push', '-u', 'origin', branchName]);
+    bool pushSuccess = await execute('git', ['push', '-u', 'origin', branchName]);
 
-    print('\n✅ ¡Proceso completado con éxito!');
-    print('Tu código ya está en GitHub: $repoLink');
+    if (pushSuccess) {
+      print('\n✅ ¡Proceso completado con éxito!');
+      print('Tu código ya está en GitHub: $repoLink');
+    } else {
+      print('\n❌ El proceso falló al subir los archivos.');
+      print('💡 Sugerencia: Verifica que tengas permisos en el repositorio o que tus credenciales de GitHub sean correctas.');
+    }
   } catch (e) {
     print('\n❌ Error inesperado: $e');
   }
 }
 
 /// Función auxiliar para ejecutar comandos y mostrar salida
-Future<void> execute(String command, List<String> args) async {
+/// Retorna true si el comando fue exitoso (exitCode 0)
+Future<bool> execute(String command, List<String> args) async {
   print('▶️ Ejecutando: $command ${args.join(' ')}');
   var result = await Process.run(command, args);
   
@@ -82,7 +88,8 @@ Future<void> execute(String command, List<String> args) async {
   }
   
   if (result.exitCode != 0) {
-    stderr.write('❌ Error: ${result.stderr}');
-    // No salimos forzosamente aquí para permitir que el flujo intente continuar si es posible
+    stderr.write('❌ Error en comando "$command": ${result.stderr}');
+    return false;
   }
+  return true;
 }
