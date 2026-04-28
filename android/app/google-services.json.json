@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "369143246314",
+    "project_id": "bdcrudfloreria",
+    "storage_bucket": "bdcrudfloreria.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:369143246314:android:d3a2176eeea80af60a1693",
+        "android_client_info": {
+          "package_name": "com.example.crudfloreria"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBzLDNKYhvMEc8IMFSgLDt3mIabjSerySM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
